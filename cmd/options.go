@@ -18,6 +18,7 @@ func parseOptions(args []string, usage io.Writer) (options, string, error) {
 	set.SetOutput(io.Discard)
 	set.Usage = func() {
 		_, _ = fmt.Fprintln(usage, "Usage: hermes [flags] [ipa path]")
+		_, _ = fmt.Fprintln(usage, "       hermes auth login [--interface name]")
 		_, _ = fmt.Fprintln(usage, "Decrypt a licensed IPA with your Apple account.")
 		set.SetOutput(usage)
 		set.PrintDefaults()

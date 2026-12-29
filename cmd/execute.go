@@ -10,6 +10,9 @@ import (
 )
 
 func run(ctx context.Context, args []string, output, progress io.Writer) error {
+	if len(args) > 0 && args[0] == "auth" {
+		return runAuth(ctx, args[1:], output, progress)
+	}
 	options, inputPath, err := parseOptions(args, output)
 	if err != nil || inputPath == "" {
 		return err

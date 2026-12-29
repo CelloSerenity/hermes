@@ -11,6 +11,7 @@ To get started, run the following command.
 
     $ hermes --help
     Usage: hermes [flags] [ipa path]
+           hermes auth login [--interface name]
     Decrypt a licensed IPA with your Apple account.
       -i string
             shorthand for --interface (default "en0")
@@ -21,17 +22,26 @@ To get started, run the following command.
       -output string
             optional output IPA path; defaults beside the input with a -decrypted suffix
 
-Decrypt an app package by passing its path.
+Authenticate and cache FairPlay state before decrypting an app:
 
-    $ hermes App.ipa
+    $ hermes auth login --interface eth0
 
-`hermes` prompts for the Apple Account that acquired the app. Subsequent runs do not require you to authenticate on the same machine.
+Choose a network interface with a six-byte hardware address. Use the same interface and operating system user for later decryption. Hermes prompts for the Apple Account email and password, then asks for a verification code only if Apple requires one. This command does not require an IPA, and it does not use ipatool's login. Cached FairPlay state is private to this user and machine.
+
+Decrypt an app package owned by that account:
+
+    $ hermes --interface eth0 App.ipa
+
+If the cached state does not cover an app, Hermes prompts again while decrypting it. Use the Apple Account that acquired the app.
 
 ## Compiling
 
 The tool can be compiled using the Go toolchain.
 
-    $ make build
+    $ make generate
+    $ go build -o hermes .
+
+Profile generation retrieves the runtime assets needed for authentication. The generated files are excluded from Git.
 
 Unit tests can be executed with the following command.
 
